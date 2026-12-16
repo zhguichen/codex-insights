@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex Insights"
+  short_description: "复盘 Codex 协作记录，分别审查个人和项目指令，优先精简冗余规则"
+  default_prompt: "用 $insights 复盘最近 30 天的个人协作并审查全局 AGENTS.md。"

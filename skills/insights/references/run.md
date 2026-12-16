@@ -27,6 +27,16 @@ uv run --script "$SKILL/scripts/report.py" "$WORK/stats.json" "$WORK/review.json
   "target": "复制 stats.json 中的 target",
   "summary": "首要结论与决策",
   "activity": "两期差异、任务构成、抽样范围和数据限制",
+  "habits": [
+    {
+      "kind": "优先尝试",
+      "title": "用动作概括要调整的习惯",
+      "observation": "适用场景、对话中的行为与结果，以及做法改变的理由",
+      "example": "模仿用户语气写一句下次可直接使用的请求",
+      "check": "下一次同类任务可观察的结果",
+      "cases": ["案例短码"]
+    }
+  ],
   "findings": [
     {"title": "观察", "body": "场景、行为、结果和反例的脱敏概述", "cases": ["案例短码"]}
   ],
@@ -45,6 +55,7 @@ uv run --script "$SKILL/scripts/report.py" "$WORK/stats.json" "$WORK/review.json
 }
 ```
 
+- habits 只写使用者自己可控制的行为，按优先顺序排列。kind 可用「优先尝试」「可以少做」「继续保持」，最优先的尝试至多一项，放在首位。只引用本范围真实案例。示例是脱敏改写，避免照抄用户原文。证据不足时填空数组并在 activity 说明样本局限。无需凑齐类别。助手遗漏和工具问题放在 findings，往期尝试写入 followup。
 - 行号从 1 开始，首尾均包含。覆盖全部非空正文且无交叠。保留项不传 new。删除、迁出传空串。合并、改写填写含列表符号的完整替换行。所有改动填写 risk 和 test。迁出只列建议，不直接写入另一层。
 - 新增用末行号加一作为起止行。填写 new、gap 和来自本范围的 cases。全局建议若只来自单个项目，必须有用户明确的长期个人要求并在 reason 写清依据，才可设 explicit_personal 为 true。无证据不新增。无案例时 findings 用空数组，按实际情况写明局限，不造案例。
 - 检查报告里每项变更的原文、新文、规则数量和估算用量。区分文本缩减与行为改善。核对链接、导航和可展开条目。无须把报告传到外部服务。

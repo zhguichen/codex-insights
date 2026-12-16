@@ -28,6 +28,10 @@ ul{margin:0;padding:0}
 li{list-style:none;display:grid;grid-template-columns:1fr auto;gap:4px 8px;font-size:13px;margin:13px 0}
 li i{height:3px;grid-column:1/-1}
 article{padding:10px 0 20px}
+#habits h3{font-size:20px}
+#habits h3 span{color:var(--tone);font-size:14px;margin-right:16px;white-space:nowrap}
+#habits article+article{border-top:1px solid var(--line);padding-top:24px}
+blockquote{margin:16px 0;max-width:53em;background:#e6f1ea;border-left:3px solid var(--tone);padding:14px 20px;color:#0c5041;font-size:17px;white-space:pre-wrap;user-select:all}
 time{display:inline-block;margin-right:24px;font:12px ui-monospace,monospace}
 details{border-top:1px solid var(--line);padding:14px 0}
 summary{cursor:pointer;font-weight:550}

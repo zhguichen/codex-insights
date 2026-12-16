@@ -94,10 +94,32 @@ def proposals(text, decisions, data):
 def refs(ids, data):
     parts = []
     for key in ids:
+        require(key in data["cases"], f"案例不在本期审查范围内 {key}")
         c = data["cases"][key]
         stamp = c["time"][:16].replace("T", " ")
         parts.append(f"<time>{esc(stamp)} · {esc(key)}</time>")
     return "".join(parts)
+
+
+def habit_advice(items, data):
+    if not items:
+        return "<p>本期缺少能支持具体建议的可比案例。</p>"
+    cards = []
+    for i, item in enumerate(items):
+        kind = item["kind"]
+        require(kind in ("优先尝试", "可以少做", "继续保持"), "使用建议类别无效")
+        require(kind != "优先尝试" or i == 0, "只在首项列出最优先的尝试")
+        require(item["cases"], "使用建议须有本期案例支撑")
+        require(
+            all(item[field].strip() for field in ("title", "observation", "example", "check")),
+            "使用建议须包含具体行为、观察依据、请求示例和验证方法",
+        )
+        cards.append(
+            f'<article><h3><span>{esc(kind)}</span>{esc(item["title"])}</h3>'
+            f'<p>{esc(item["observation"])}</p><blockquote>{esc(item["example"])}</blockquote>'
+            f'<p>{esc(item["check"])}</p>{refs(item["cases"], data)}</article>'
+        )
+    return "".join(cards)
 
 
 def audit(data, review, text):
@@ -260,7 +282,8 @@ def render(data, review, prior):
 <title>{esc(title)} · {esc(data["end"])}</title><style>{css}</style></head>
 <body><main><header><b>CODEX　/　INSIGHTS</b><span>{esc(data["start"])}　—　{esc(data["end"])}</span></header>
 <h1>{esc(title)}</h1><p class="lead">{esc(review["summary"])}</p>
-<nav><a href="#usage">使用概览</a><a href="#behavior">协作观察</a><a href="#audit">规则审查</a><a href="#research">官方指南</a><a href="#track">效果追踪</a></nav>
+<nav><a href="#habits">给你的使用建议</a><a href="#usage">使用概览</a><a href="#behavior">协作观察</a><a href="#audit">规则审查</a><a href="#research">官方指南</a><a href="#track">效果追踪</a></nav>
+<section id="habits"><h2>给你的使用建议</h2>{habit_advice(review["habits"], data)}</section>
 <section id="usage">{usage(data)}<p>{esc(review["activity"])}</p></section>
 <section id="behavior"><h2>协作观察</h2>{"".join(readings)}<p>{esc(review["workflow"])}</p></section>
 <section id="audit"><h2>规则审查</h2><code>{esc(location)}</code>{changes}</section>

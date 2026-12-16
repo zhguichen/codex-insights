@@ -1,4 +1,4 @@
 interface:
   display_name: "Codex Insights"
-  short_description: "复盘 Codex 协作记录，分别审查个人和项目指令，优先精简冗余规则"
-  default_prompt: "用 $insights 复盘最近 30 天的个人协作并审查全局 AGENTS.md。"
+  short_description: "根据真实会话给出 Codex 使用建议，分别审查与精简个人和项目指令"
+  default_prompt: "用 $insights 复盘近 30 天的使用习惯，给我一条下次就能试的建议，并审查个人 AGENTS.md。"
